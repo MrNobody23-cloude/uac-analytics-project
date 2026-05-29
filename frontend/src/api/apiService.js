@@ -1,10 +1,10 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'https://backend-chi-nine-16.vercel.app/api';
 
 // Helper function for fetch with timeout
 const fetchWithTimeout = async (url, options = {}, timeout = 5000) => {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeout);
-  
+
   try {
     const response = await fetch(url, {
       ...options,
@@ -137,24 +137,24 @@ function generateDemoData() {
   const startDate = new Date('2023-01-01');
   let cbpCustody = 350;
   let hhsCare = 4500;
-  
+
   for (let i = 0; i < 365; i++) {
     const date = new Date(startDate);
     date.setDate(date.getDate() + i);
-    
+
     const dayOfWeek = date.getDay();
     const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-    
+
     const apprehended = Math.floor(150 + Math.random() * 100 + (isWeekend ? -30 : 20));
     const transferred = Math.floor(apprehended * (0.85 + Math.random() * 0.1));
     const discharged = Math.floor(transferred * (0.9 + Math.random() * 0.15));
-    
+
     cbpCustody = Math.max(200, cbpCustody + apprehended - transferred + Math.floor(Math.random() * 20 - 10));
     hhsCare = Math.max(3000, hhsCare + transferred - discharged + Math.floor(Math.random() * 30 - 15));
-    
+
     const totalLoad = cbpCustody + hhsCare;
     const netIntake = transferred - discharged;
-    
+
     data.push({
       date: date.toISOString().split('T')[0],
       cbp_apprehended: apprehended,
@@ -171,13 +171,13 @@ function generateDemoData() {
       backlog_accumulation: Math.random() * 50
     });
   }
-  
+
   // Calculate rolling averages
   for (let i = 6; i < data.length; i++) {
     data[i].rolling_7d_load = data.slice(i - 6, i + 1).reduce((a, b) => a + b.total_system_load, 0) / 7;
     data[i].rolling_7d_intake = data.slice(i - 6, i + 1).reduce((a, b) => a + b.net_daily_intake, 0) / 7;
   }
-  
+
   return data;
 }
 
@@ -199,15 +199,15 @@ function generateDemoForecast() {
   const forecast = [];
   const startDate = new Date();
   let baseLoad = 5200;
-  
+
   for (let i = 1; i <= 30; i++) {
     const date = new Date(startDate);
     date.setDate(date.getDate() + i);
-    
+
     const trend = Math.sin(i / 10) * 100;
     const noise = Math.random() * 50 - 25;
     const predictedLoad = baseLoad + trend + noise;
-    
+
     forecast.push({
       date: date.toISOString().split('T')[0],
       predicted_load: Math.round(predictedLoad),
@@ -216,7 +216,7 @@ function generateDemoForecast() {
       predicted_intake: Math.round(Math.random() * 20 - 5)
     });
   }
-  
+
   return {
     forecast,
     model_metrics: {
@@ -240,7 +240,7 @@ function generateDemoForecast() {
 function generateDemoAnomalies() {
   const anomalies = [];
   const dates = ['2023-03-15', '2023-05-22', '2023-07-08', '2023-09-14', '2023-11-28'];
-  
+
   dates.forEach(date => {
     anomalies.push({
       date,
@@ -251,7 +251,7 @@ function generateDemoAnomalies() {
       type: Math.random() > 0.5 ? 'High Load' : 'Unusual Pattern'
     });
   });
-  
+
   return anomalies;
 }
 
@@ -260,7 +260,7 @@ function generateDemoTrends() {
     'Jan 2023', 'Feb 2023', 'Mar 2023', 'Apr 2023', 'May 2023', 'Jun 2023',
     'Jul 2023', 'Aug 2023', 'Sep 2023', 'Oct 2023', 'Nov 2023', 'Dec 2023'
   ];
-  
+
   return {
     monthly: months.map(month => ({
       month,
